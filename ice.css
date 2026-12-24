@@ -44,3 +44,58 @@ button[aria-pressed="true"].ghost { background: var(--accent); color: var(--on-a
   .bar.stages { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; } .bar.stages .c { font-size: 11px; }
   .plain { font-size: 15px; }
 }
+
+/* ── readability (all themes): the working and the tables one step larger, with more air ── */
+.calc { font-size: 13px; line-height: 1.55; gap: var(--f8); }
+.calc .k { font-size: 11px; }
+.est { font-size: 13px; }
+.est th, .kv dt { font-size: 11px; }
+.panel h2 { font-size: 12.5px; letter-spacing: .16em; }
+.panel h2 .dim { font-size: 12px; }
+.ctl small, .cap { font-size: 12px; line-height: 1.5; }
+
+/* ── cracker, made readable: still the alarm (red frame, hazard stripe), but the text is near-white on a
+      darker, less saturated ground, and red is kept for frames and labels, not for sentences ── */
+:root, [data-theme="cracker"] {
+  --bg: #0c0202; --panel: #1a0606; --panel-2: #120303; --ink: #080101;
+  --fg: #fff7f4; --dim: #e3c0ba; --accent: #ff6a5c; --accent-d: #b0342c; --accent-hover: #ff8578;
+  --hi: #ffd633; --ok: #8dffbb; --rule: #6b2623; --on-accent: #1a0200;
+}
+[data-theme="cracker"] .panel { border-color: var(--accent-d); }
+[data-theme="cracker"] .crack.panel { border-color: var(--accent); }
+[data-theme="cracker"] .calc .verdict { color: var(--hi); }
+[data-theme="cracker"] .lede { color: var(--fg); }
+
+/* ── hacker: a builder's terminal. Green on black, deep double frames, panels that sit above the page.
+      Never an alarm: no hazard, no red. ── */
+[data-theme="hacker"] {
+  --bg: #000000; --panel: #061009; --panel-2: #020703; --ink: #000300; --fg: #c9f7d2; --dim: #7fcf93; --strong: #eafff0;
+  --accent: #3fdc68; --accent-d: #1c7a3a; --accent-hover: #6cf08f; --on-accent: #001a07;
+  --hi: #b6ff5c; --ok: #5dff8f; --rule: #14401f; --toast-bg: #041208;
+  --hatch: rgba(63, 220, 104, .10); --hatch-sw: rgba(63, 220, 104, .35); --pulse: rgba(63, 220, 104, .25); --ghost-hover: rgba(63, 220, 104, .12);
+  --stripe: linear-gradient(90deg, transparent, #3fdc68 20%, #b6ff5c 50%, #3fdc68 80%, transparent);
+  --radius: 3px; --border: 3px; --glow: none; --case: none;
+  --sans: var(--mono);
+  --edge-hi: rgba(140, 255, 170, .16); --shadow: rgba(0, 0, 0, .95); --well: rgba(0, 0, 0, .7);
+  color-scheme: dark;
+}
+html[data-theme="hacker"] { background: #000 radial-gradient(120% 70% at 50% -10%, #052410 0, #000 60%) fixed; }
+[data-theme="hacker"] body { background-color: transparent; }
+[data-theme="hacker"] .hazard { height: 2px; }
+[data-theme="hacker"] .panel {
+  border: 3px solid var(--accent-d); border-top-color: #2a9a4c; border-bottom-color: #0f4a22;      /* lit from above */
+  outline: 1px solid #0a2a14; outline-offset: 3px;                                                  /* the second frame */
+  box-shadow: inset 0 1px 0 var(--edge-hi), inset 0 0 0 1px #000, inset 0 21px 34px -21px rgba(63, 220, 104, .07),
+    0 3px 0 #000, 0 13px 21px -8px #000, 0 34px 55px -21px rgba(63, 220, 104, .16);
+}
+[data-theme="hacker"] .crack.panel { border-color: var(--accent); border-bottom-color: var(--accent-d); }
+[data-theme="hacker"] .chart, [data-theme="hacker"] .cpstrip li {
+  border: 2px solid var(--rule); box-shadow: inset 0 3px 8px #000, inset 0 0 0 1px rgba(0, 0, 0, .8), 0 1px 0 rgba(140, 255, 170, .08);   /* wells sink */
+}
+[data-theme="hacker"] button { border-width: 2px; border-bottom-width: 4px; border-bottom-color: var(--accent-d); box-shadow: 0 5px 8px -3px #000; }
+[data-theme="hacker"] button:active { border-bottom-width: 2px; transform: translateY(2px); }
+[data-theme="hacker"] button.ghost { border-color: var(--accent-d); border-bottom-color: #0f4a22; }
+[data-theme="hacker"] .panel h2::before { content: "$ "; color: var(--dim); }
+[data-theme="hacker"] .gpanel, [data-theme="hacker"] .runbar { border-bottom: 2px solid var(--accent-d); box-shadow: 0 8px 13px -5px #000; }
+[data-theme="hacker"] .runbar { border-bottom: 0; border-top: 3px solid var(--accent-d); box-shadow: 0 -8px 13px -5px #000; }
+[data-theme="hacker"] .calc .verdict { color: var(--hi); }

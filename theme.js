@@ -1,5 +1,5 @@
 /*
- * theme.js: the theme picker, from saltgrinder, used unchanged by icebreaker except for the storage key
+ * theme.js: the theme picker, from saltgrinder, used by icebreaker with its own storage key and one more theme (hacker)
  * SPDX-License-Identifier: GPL-3.0-or-later
  * Copyright (C) 2026 Professor Codephreak · DeltaVerse — see LICENSE
  *
@@ -8,8 +8,8 @@
  * Themes live entirely in styled.css; this file only sets one attribute and remembers it.
  */
 (function () {
-  var THEMES = ['cracker', 'dark', 'terminal', 'ocean', 'desert', 'cypherpunk', 'arctic'];   // arctic = the light one
-  var BAR = { cracker: '#120000', dark: '#0e1014', terminal: '#000000', ocean: '#021526', desert: '#24160c', cypherpunk: '#0a0614', arctic: '#e6f0f7' };
+  var THEMES = ['cracker', 'hacker', 'dark', 'terminal', 'ocean', 'desert', 'cypherpunk', 'arctic'];   // arctic = the light one
+  var BAR = { cracker: '#0c0202', hacker: '#000000', dark: '#0e1014', terminal: '#000000', ocean: '#021526', desert: '#24160c', cypherpunk: '#0a0614', arctic: '#e6f0f7' };
   var KEY = 'icebreaker.theme';   // changed for icebreaker: its own saved choice
   function pick() {
     var q = null;
