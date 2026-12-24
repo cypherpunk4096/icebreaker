@@ -1,0 +1,46 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later
+ * ice.css: what icebreaker adds to saltgrinder's styled.css. Every colour is one of its theme variables,
+ * so all seven themes apply. Copyright (C) 2026 Professor Codephreak and the cypherpunk4096 contributors. */
+.lede { font-family: var(--sans); font-size: 14.5px; line-height: 1.6; max-width: 74ch; margin: 0 0 var(--f13); }
+.lede a, .panel a, .sub a { color: var(--accent); }
+.plain { font-family: var(--sans); font-size: 16px; line-height: 1.5; font-weight: 600; color: var(--strong); max-width: 60ch; margin: 0 0 var(--f8); }
+.calc .f { overflow-wrap: anywhere; white-space: pre-wrap; }
+.calc .f.ok { color: var(--ok); }
+.calc li > div { min-width: 0; }
+.wkgrid > * { min-width: 0; }
+.chart canvas { cursor: default; }
+#rhythm { height: 210px; } #race { height: 210px; } #comb { height: 64px; } #spectrum, #spectrum-zoom { height: 132px; }
+#lattice { height: auto; aspect-ratio: 1; }
+.cap { font-family: var(--mono); font-size: 10.5px; letter-spacing: .06em; color: var(--dim); margin: var(--f8) 0 var(--f5); }
+/* the crack: one cell per stage of the attack; a cell locks when the work passes it */
+.bar.stages { grid-template-columns: repeat(9, minmax(0, 1fr)); }
+.bar.stages .c { padding: 8px 2px; font-size: clamp(9px, 1.25vw, 13px); overflow: hidden; }
+.bar.stages .c small { display: block; font-size: 9px; letter-spacing: .1em; text-transform: uppercase; opacity: .85; margin-bottom: 3px; }
+.bar.stages .c b { display: block; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* limits: one row per slider */
+.ctl { display: grid; grid-template-columns: minmax(150px, 190px) 1fr minmax(120px, auto); gap: var(--f5) var(--f13); align-items: center; padding: var(--f8) 0; border-bottom: 1px solid var(--rule); font-family: var(--mono); font-size: 12px; }
+.ctl:last-of-type { border-bottom: 0; }
+.ctl label { text-transform: var(--case); letter-spacing: .08em; color: var(--fg); font-weight: 700; }
+.ctl small { grid-column: 1 / -1; color: var(--dim); font-size: 11px; font-family: var(--sans); }
+.ctl output { text-align: right; color: var(--hi); font-variant-numeric: tabular-nums; }
+.ctl input[type=range] { width: 100%; height: 40px; margin: 0; accent-color: var(--accent); cursor: pointer; }
+.ctl input[type=range]:disabled { opacity: .4; cursor: not-allowed; }
+button.over { opacity: .45; text-decoration: line-through; }
+button[aria-pressed="true"].ghost { background: var(--accent); color: var(--on-accent); }
+.keys { display: flex; gap: var(--f8); flex-wrap: wrap; align-items: center; margin-bottom: var(--f13); font-family: var(--mono); font-size: 11px; color: var(--dim); text-transform: var(--case); letter-spacing: .1em; }
+.keys button { padding: 7px 12px; min-height: 40px; }
+/* the work, live */
+.cores span { position: relative; }
+.threads td:first-child { color: var(--accent); font-weight: 700; }
+.meter.wide { width: min(240px, 50vw); }
+/* always in view: what is running, and the button that ends it */
+.runbar { position: sticky; bottom: 0; z-index: 30; margin: 0 -10px; padding: var(--f8) var(--f13); display: flex; gap: var(--f13); align-items: center; justify-content: space-between;
+  background: var(--bg); border-top: var(--border) solid var(--accent); font-family: var(--mono); font-size: 11.5px; color: var(--fg); }
+.runbar button { flex: none; background: var(--hi); border-color: var(--hi); color: var(--on-accent); }
+.hashes td:last-child { font-size: 10px; word-break: break-all; white-space: normal; }
+.gdrop [aria-pressed="true"] { font-weight: 700; }
+@media (max-width: 640px) {
+  .ctl { grid-template-columns: 1fr auto; } .ctl input { grid-column: 1 / -1; grid-row: 2; } .ctl small { grid-row: 3; }
+  .bar.stages { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; } .bar.stages .c { font-size: 11px; }
+  .plain { font-size: 15px; }
+}

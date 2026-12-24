@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<!--
+  icebreaker: how the keys break, run on the visitor's own machine
+  SPDX-License-Identifier: GPL-3.0-or-later
+  Copyright (C) 2026 Professor Codephreak and the cypherpunk4096 contributors.
+  This program is free software: you can redistribute it and/or modify it under the terms of the
+  GNU General Public License as published by the Free Software Foundation, either version 3 of the
+  License, or (at your option) any later version. It is distributed WITHOUT ANY WARRANTY; see LICENSE.
+  The interface is built on saltgrinder's (styled.css and theme.js, same licence, same author).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How quantum computers break RSA and Bitcoin keys: run it on your own machine</title>
+<meta name="claude:search" content="icebreaker: an interactive instrument that shows how RSA and elliptic-curve keys break under Shor's algorithm. The visitor sets sliders for processor threads, processor share, memory and graphics card, presses buttons to run four experiments on their own machine, and watches a show-your-work ledger fill with the maths and the live activity of each thread. A dark, panelled, monospace page with a menu bar, theme picker, charts and a status bar; also describable as a Shor's algorithm demo or quantum attack simulator.">
+<meta name="description" content="See how a quantum computer breaks RSA and Bitcoin-style keys. Four experiments run in your browser on your own processor, memory and graphics card, under limits you set, with every step of the maths shown. Free software, GPLv3.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="license" content="GPL-3.0-or-later">
+<meta name="theme-color" content="#120000">
+<link rel="canonical" href="https://cypherpunk.pythai.net/break/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="license" href="LICENSE">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="cypherpunk.pythai.net">
+<meta property="og:title" content="How quantum computers break RSA and Bitcoin keys">
+<meta property="og:description" content="Run the attack yourself, at toy size, on your own processor, memory and graphics card, with the work shown.">
+<meta property="og:url" content="https://cypherpunk.pythai.net/break/">
+<meta property="og:image" content="https://cypherpunk.pythai.net/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="styled.css">
+<link rel="stylesheet" href="ice.css">
+</head>
+<body>
+
+<nav class="gpanel" id="gpanel" aria-label="menu bar">
+  <ul class="gbar" role="menubar">
+    <li class="gmenu" role="none">
+      <button class="gtop" role="menuitem" aria-haspopup="true" aria-expanded="false"><span class="gico" aria-hidden="true">◆</span>Icebreaker</button>
+      <ul class="gdrop" role="menu">
+        <li role="none"><button role="menuitem" data-act="race-run"><span class="gico">▶</span>Run the slow way</button></li>
+        <li role="none"><button role="menuitem" data-act="shor-run"><span class="gico">▶</span>Run the quantum attack</button></li>
+        <li role="none"><button role="menuitem" data-act="curve-run"><span class="gico">▶</span>Break a curve key</button></li>
+        <li class="gsep" role="separator"></li>
+        <li role="none"><button role="menuitem" data-act="stop"><span class="gico">■</span>Stop</button></li>
+        <li class="gsep" role="separator"></li>
+        <li role="none"><a role="menuitem" href="#limits"><span class="gico">⚙</span>Limits…</a></li>
+      </ul>
+    </li>
+    <li class="gmenu" role="none">
+      <button class="gtop" role="menuitem" aria-haspopup="true" aria-expanded="false">Places</button>
+      <ul class="gdrop" role="menu">
+        <li role="none"><a role="menuitem" href="../index.html"><span class="gico">⌂</span>Quantum compliance architecture</a></li>
+        <li role="none"><a role="menuitem" href="https://github.com/cypherpunk2048/quantum-standard/blob/HEAD/ROADMAP.md"><span class="gico">➜</span>CP2048-QR roadmap</a></li>
+        <li role="none"><a role="menuitem" href="https://github.com/cypherpunk4096/standard"><span class="gico">§</span>cypherpunk4096 standard</a></li>
+        <li class="gsep" role="separator"></li>
+        <li role="none"><a role="menuitem" href="break.js"><span class="gico">ƒ</span>break.js (source)</a></li>
+        <li role="none"><a role="menuitem" href="worker.js"><span class="gico">ƒ</span>worker.js (source)</a></li>
+        <li role="none"><a role="menuitem" href="SHA256SUMS"><span class="gico">#</span>SHA256SUMS</a></li>
+        <li role="none"><a role="menuitem" href="LICENSE"><span class="gico">§</span>LICENSE (GPL-3.0)</a></li>
+      </ul>
+    </li>
+    <li class="gmenu" role="none">
+      <button class="gtop" role="menuitem" aria-haspopup="true" aria-expanded="false">System</button>
+      <ul class="gdrop" role="menu">
+        <li role="none"><button role="menuitem" data-theme-set="cracker"><span class="gico">◐</span>Cracker · the alarm</button></li>
+        <li role="none"><button role="menuitem" data-theme-set="cypherpunk"><span class="gico">◐</span>Cypherpunk</button></li>
+        <li role="none"><button role="menuitem" data-theme-set="dark"><span class="gico">◐</span>Dark</button></li>
+        <li role="none"><button role="menuitem" data-theme-set="terminal"><span class="gico">◐</span>Terminal</button></li>
+        <li role="none"><button role="menuitem" data-theme-set="ocean"><span class="gico">◐</span>Ocean</button></li>
+        <li role="none"><button role="menuitem" data-theme-set="desert"><span class="gico">◐</span>Desert</button></li>
+        <li role="none"><button role="menuitem" data-theme-set="arctic"><span class="gico">◐</span>Arctic · the light one</button></li>
+        <li class="gsep" role="separator"></li>
+        <li role="none"><a role="menuitem" href="#source"><span class="gico">ⓘ</span>About icebreaker</a></li>
+      </ul>
+    </li>
+  </ul>
+  <div class="gtray">
+    <span class="gtheme" id="gThemeName">cracker</span>
+    <span class="gstatus" title="what is running"><i class="dot" id="gDot"></i><span id="gState">idle</span></span>
+    <time class="gclock" id="gClock">--:--</time>
+  </div>
+</nav>
+<div class="hazard" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="brand">
+    <h1>ICEBREAKER <span class="dim">// how the keys break</span></h1>
+    <p class="sub">four experiments on <b>your</b> processor, memory and graphics card · every step shown · nothing sent anywhere · <a href="../index.html">back to the report</a></p>
+  </div>
+  <div class="topright">
+    <div class="link"><span class="dot" id="linkDot"></span><span id="linkText">idle: nothing is running</span></div>
+  </div>
+</header>
+
+<section class="rail panel" aria-label="this machine">
+  <div><span class="k">processor</span><span class="v" id="railCpu">—</span></div>
+  <div><span class="k">memory</span><span class="v" id="railMem">—</span></div>
+  <div><span class="k">graphics card</span><span class="v" id="railGpu">—</span></div>
+  <div><span class="k">your limits</span><span class="v mono" id="railLimits">—</span></div>
+</section>
+
+<section class="panel" aria-label="what this is">
+  <h2>what this is <span class="dim">— in plain words</span></h2>
+  <p class="plain">Bank cards, websites, Bitcoin and Ethereum all rest on the same kind of lock. Here you break small versions of it yourself and watch the working.</p>
+  <p class="lede">An attacker with a large quantum computer would do to a real key what this page does to a toy one. Your device has no quantum hardware, so it imitates one by brute memory, which is why it can only manage toys. The keys are made up on the spot; no real key can be broken here, and the page shows why. Each panel has its picture on one side and the arithmetic on the other, with the actual numbers filled in.</p>
+</section>
+
+<section class="panel" id="limits" aria-label="limits">
+  <h2>your limits <span class="dim">— nothing runs until you press a button, every run obeys these, and Stop ends it at once</span></h2>
+  <div class="ctl">
+    <label for="ctl-threads">processor threads</label>
+    <input type="range" id="ctl-threads" min="1" max="1" step="1" value="1">
+    <output id="o-threads" for="ctl-threads"></output>
+    <small>How many of your processor's threads the slow way may use. The default leaves one free.</small>
+  </div>
+  <div class="ctl">
+    <label for="ctl-cpu">processor share</label>
+    <input type="range" id="ctl-cpu" min="10" max="100" step="5" value="80">
+    <output id="o-cpu" for="ctl-cpu"></output>
+    <small>Each thread works for this share of the time and rests for the remainder. Moving it acts within a fraction of a second, even mid-run.</small>
+  </div>
+  <div class="ctl">
+    <label for="ctl-mem">memory ceiling</label>
+    <input type="range" id="ctl-mem" min="0" max="7" step="1" value="4">
+    <output id="o-mem" for="ctl-mem"></output>
+    <small>The most memory one run may take, RAM and graphics memory together. A key that needs more is refused before anything is allocated. Never more than half of what your device reports.</small>
+  </div>
+  <div class="ctl">
+    <label for="ctl-gpu">graphics card</label>
+    <input type="range" id="ctl-gpu" min="0" max="2" step="1" value="1">
+    <output id="o-gpu" for="ctl-gpu"></output>
+    <small>Off, low power (the integrated card on a laptop) or high performance. With it off, the quantum attack is simulated on the processor alone.</small>
+  </div>
+  <div class="ctl">
+    <label for="ctl-gpushare">graphics card share</label>
+    <input type="range" id="ctl-gpushare" min="10" max="100" step="5" value="80">
+    <output id="o-gpushare" for="ctl-gpushare"></output>
+    <small>The card works for this share of the time and rests between passes for the remainder.</small>
+  </div>
+  <div class="btns"><button type="button" class="ghost" id="ctl-reset">Back to the defaults</button><span class="mono dim">kept in this browser only</span></div>
+</section>
+
+<section class="panel cpu" id="live" aria-label="the work, live">
+  <h2>the work, live <span class="dim">— what your machine is doing for this page right now, measured, not estimated</span></h2>
+  <div class="stats">
+    <div><span class="v mono" id="stRate">—</span><span class="k">divisions / s (now)</span></div>
+    <div><span class="v mono" id="stThreads">0</span><span class="k">threads working</span></div>
+    <div><span class="v mono" id="stPass">—</span><span class="k">transform pass</span></div>
+    <div><span class="v mono" id="stTried">—</span><span class="k">tried this run</span></div>
+  </div>
+  <dl class="kv mono" style="margin-top:13px">
+    <dt>memory</dt><dd><div class="meter wide"><i id="memBar"></i></div><span id="memText">0 of your ceiling in use</span></dd>
+    <dt>card</dt><dd><div class="meter wide"><i id="gpuBar"></i></div><span id="gpuText">idle</span></dd>
+  </dl>
+  <div class="cores" id="actCores" aria-label="share of time each thread worked in its last slice"></div>
+  <table class="est mono threads">
+    <thead><tr><th>thread</th><th>testing divisors</th><th>divisions done</th><th>rate while working</th><th>worked</th></tr></thead>
+    <tbody id="actTable"><tr><td colspan="5" class="dim">no thread is working</td></tr></tbody>
+  </table>
+</section>
+
+<section class="panel" id="rhythm-act" aria-label="experiment 1">
+  <h2>1 · the lock is a rhythm <span class="dim">— no computer needed: every key hides a pattern that repeats</span></h2>
+  <p class="plain">Whoever learns how long the pattern is can work out the private key.</p>
+  <p class="lede">A public key is a big number N, made by multiplying two secret primes. Pick a small number a, keep multiplying by it, and keep only the remainder after dividing by N. The results go round in a loop.</p>
+  <div class="keys"><span>public key N</span>
+    <button type="button" class="ghost" data-rhythm="15" aria-pressed="true">15</button>
+    <button type="button" class="ghost" data-rhythm="21" aria-pressed="false">21</button>
+    <button type="button" class="ghost" data-rhythm="35" aria-pressed="false">35</button>
+    <button type="button" class="ghost" data-rhythm="77" aria-pressed="false">77</button>
+    <button type="button" id="rhythm-again">Another base</button>
+  </div>
+  <div class="wkgrid">
+    <ol class="calc mono" id="rhythm-work"></ol>
+    <figure class="chart"><canvas id="rhythm" role="img" aria-label="Bar chart of repeated multiplication modulo N. The bars repeat in blocks; each block is drawn in an alternating colour."></canvas></figure>
+  </div>
+  <p class="lede" style="margin-top:13px">For a key this small you can see the loop with your eyes. For a real key the loop is longer than the number of atoms in the universe.</p>
+</section>
+
+<section class="panel" id="race-act" aria-label="experiment 2">
+  <h2>2 · the slow way: try everything <span class="dim">— your processor, on the threads you allow</span></h2>
+  <p class="plain">An ordinary computer has to search, and each extra bit of key makes the search longer.</p>
+  <p class="lede">Nine real keys of growing size, each broken by trying every possible divisor. Watch the threads in “the work, live” above, and how the time grows here.</p>
+  <div class="btns" style="margin:0 0 13px"><button type="button" id="race-run">Break nine keys on my processor</button></div>
+  <div class="wkgrid">
+    <ol class="calc mono" id="race-work"><li class="dim"><div>press the button: the working for each key appears here</div></li></ol>
+    <figure class="chart"><canvas id="race" role="img" aria-label="Bar chart of the time taken to break keys from 36 to 52 bits by trial division. Each bar is about twice the one before."></canvas></figure>
+  </div>
+  <p class="lede" style="margin-top:13px">Trying every divisor is the crudest method, and attackers have far better ones. Those still give out long before a real key: the largest RSA key ever broken in public is 829 bits, in 2020, at a cost of about 2,700 processor-years.</p>
+</section>
+
+<section class="panel crack" id="shor-act" aria-label="experiment 3: the crack">
+  <i class="phi" aria-hidden="true" title="φ: the golden spiral of Fibonacci squares 1·1·2·3·5·8·13·21·34·55"></i>
+  <h2>3 · the crack: the quantum way <span class="dim">— your memory and graphics card; each stage locks as the work passes it</span></h2>
+  <p class="plain">A quantum computer does not search. It tries every step of the pattern at once and reads off its rhythm, the way your ear picks one note out of a chord.</p>
+  <div class="keys"><span>key to break</span>
+    <button type="button" class="ghost" data-key="15" aria-pressed="false">15</button>
+    <button type="button" class="ghost" data-key="35" aria-pressed="false">35</button>
+    <button type="button" class="ghost" data-key="143" aria-pressed="true">143</button>
+    <button type="button" class="ghost" data-key="899" aria-pressed="false">899</button>
+    <button type="button" class="ghost" data-key="2021" aria-pressed="false">2021</button>
+    <button type="button" class="ghost" data-key="3599" aria-pressed="false">3599</button>
+    <button type="button" class="ghost" data-key="8051" aria-pressed="false">8051</button>
+    <button type="button" id="shor-run">Run the quantum attack</button>
+  </div>
+  <p class="mono dim" id="key-note" style="font-size:11.5px;margin:0 0 13px"></p>
+  <div class="bar stages" id="stages" aria-live="polite"></div>
+  <div class="barlegend mono"><span><i class="sw lock"></i>done</span><span><i class="sw next"></i>working</span><span><i class="sw free"></i>quantum step (simulated here)</span></div>
+  <div class="wkgrid" style="margin-top:13px">
+    <ol class="calc mono" id="shor-work"><li class="dim"><div>pick a key and press the button: every step and its arithmetic appears here. The numbers change every run.</div></li></ol>
+    <div>
+      <p class="cap">after the measurement: the values of x that are left. evenly spaced, and the spacing is the secret</p>
+      <figure class="chart"><canvas id="comb" role="img" aria-label="The register after measurement: evenly spaced marks."></canvas></figure>
+      <p class="cap">after the transform: how likely each reading is. the spacing has become sharp peaks</p>
+      <figure class="chart"><canvas id="spectrum" role="img" aria-label="Probability of each measurement across the whole register: evenly spaced sharp peaks."></canvas></figure>
+      <p class="cap">the first few peaks, close up</p>
+      <figure class="chart"><canvas id="spectrum-zoom" role="img" aria-label="Close-up of the first peaks."></canvas></figure>
+    </div>
+  </div>
+</section>
+
+<section class="panel" id="measured-act" aria-label="measured here">
+  <h2>measured here <span class="dim">— from your own runs, not estimates; the last 50 are kept in this browser</span></h2>
+  <table class="est mono">
+    <thead><tr><th>work</th><th>median speed</th><th>from</th></tr></thead>
+    <tbody id="log"></tbody>
+  </table>
+  <div class="btns"><button type="button" class="ghost" id="log-clear">Erase these measurements</button></div>
+</section>
+
+<section class="panel" id="wall-act" aria-label="why this stops at toy keys">
+  <h2>the wall <span class="dim">— every extra qubit doubles the memory needed to imitate it</span></h2>
+  <p class="plain">That is why no ordinary computer can do this to a real key, and why a real quantum computer could.</p>
+  <table class="est mono">
+    <thead><tr><th>register</th><th>memory to write it down</th><th>what that is</th></tr></thead>
+    <tbody id="ladder"></tbody>
+  </table>
+  <p class="lede" style="margin-top:13px">A quantum computer does not write the list down. Its qubits <em>are</em> the list. No machine of the needed size exists today: the largest numbers factored this way on real quantum hardware are 15 and 21. The estimates of what is needed keep falling: under one million noisy qubits for a 2048-bit RSA key (2025), and under half a million for Bitcoin's curve (2026). The <a href="../index.html#evidence">dated record is in the report</a>.</p>
+</section>
+
+<section class="panel" id="curve-act" aria-label="experiment 4">
+  <h2>4 · the same break on Bitcoin's kind of key <span class="dim">— the hidden pattern is a straight line, and its slope is the private key</span></h2>
+  <p class="lede">On a curve, a private key is a number of hops k and the public key is where you land. This toy uses Bitcoin's own equation, y² = x³ + 7, shrunk to a curve with 139 points.</p>
+  <div class="btns" style="margin:0 0 13px"><button type="button" id="curve-run">Break a curve key</button></div>
+  <div class="wkgrid">
+    <ol class="calc mono" id="curve-work"><li class="dim"><div>press the button: a new private key is chosen each time</div></li></ol>
+    <figure class="chart"><canvas id="lattice" role="img" aria-label="A square grid of dots that all lie on one straight line wrapped around the square. The slope of the line is the private key."></canvas></figure>
+  </div>
+  <p class="lede" style="margin-top:13px">A public key is exposed whenever a Bitcoin output is spent, in every Taproot output, and with the first transaction of an Ethereum account.</p>
+</section>
+
+<section class="panel" id="next-act" aria-label="what to do about it">
+  <h2>what to do about it <span class="dim">— the locks that have no rhythm</span></h2>
+  <p class="lede"><b>What still holds:</b> AES-256 and SHA-256. <b>What replaces the broken locks:</b> ML-KEM for agreeing on keys; ML-DSA, Falcon and hash-based schemes for signatures. <b>How to move a system there:</b> <a href="https://github.com/cypherpunk2048/quantum-standard/blob/HEAD/ROADMAP.md">the CP2048-QR roadmap</a> gives the order of work and <a href="https://github.com/cypherpunk2048/quantum-standard/blob/HEAD/STANDARD.md">the standard</a> gives the rules. <b>The whole picture:</b> <a href="../index.html">Quantum compliance architecture</a>, with a <a href="../index.html#guide">guide to the codebases</a> from <a href="https://github.com/cypherpunk2048">cypherpunk2048</a> and <a href="https://github.com/cypherpunk4096">cypherpunk4096</a>.</p>
+</section>
+
+<section class="panel" id="source" aria-label="no black box">
+  <h2>no black box <span class="dim">— a page that uses your processor and graphics card owes you its source</span></h2>
+  <p class="lede">icebreaker is free software under the <a href="LICENSE">GNU General Public License, version 3 or later</a>: you may read, run, change and share it, and anyone who passes it on must pass on the same freedoms and the source. Everything it runs is in files you can read: this page, <a href="break.js">break.js</a>, <a href="worker.js">worker.js</a>, and the look in <a href="styled.css">styled.css</a>, <a href="ice.css">ice.css</a> and <a href="theme.js">theme.js</a>. None is minified. Nothing is loaded from another site and nothing you do here is sent anywhere. Three things are kept in this browser's local storage and nowhere else: your limits, your measurements and your theme.</p>
+  <div class="btns" style="margin:0 0 13px"><button type="button" class="ghost" id="hash-run">Fingerprint the files my browser received</button><span class="mono dim">compare with <a href="SHA256SUMS">SHA256SUMS</a></span></div>
+  <table class="est mono hashes">
+    <thead><tr><th>file</th><th>size</th><th>sha-256</th></tr></thead>
+    <tbody id="hashes"><tr><td colspan="3" class="dim">not fingerprinted yet</td></tr></tbody>
+  </table>
+</section>
+
+<section class="cp panel" aria-label="cypherpunk4096 conformance">
+  <h2>cypherpunk4096 <span class="dim">— the mark is all-or-nothing and belongs to a deployed artifact; this page reports each commitment and does not claim the mark · <a href="https://github.com/cypherpunk4096/standard" rel="noopener">the standard</a></span></h2>
+  <ol class="cpstrip">
+    <li data-st="na"><b>I</b> determinism<small>n/a: nothing is deployed on a chain</small></li>
+    <li data-st="met"><b>II</b> zero dependencies<small>no package, no CDN, no web fonts, no remote fetch: plain files served same-origin</small></li>
+    <li data-st="na"><b>III</b> green checkmark<small>n/a: no bytecode here. Results are self-checked on the page</small></li>
+    <li data-st="na"><b>IV</b> precision<small>n/a: the key arithmetic is exact integers; the simulated quantum step is floating point and carries no value</small></li>
+    <li data-st="na"><b>V</b> quantum<small>n/a: holds no keys of yours and signs nothing of yours</small></li>
+  </ol>
+</section>
+
+<p class="mono dim" style="font-size:11px;margin:0 0 21px">Copyright © 2026 Professor Codephreak and the cypherpunk4096 contributors · free software, <a href="LICENSE" style="color:var(--accent)">GPL-3.0-or-later</a>, no warranty · interface from saltgrinder · <a href="https://github.com/cypherpunk2048" style="color:var(--accent)">cypherpunk2048</a> · <a href="https://github.com/cypherpunk4096" style="color:var(--accent)">cypherpunk4096</a></p>
+
+<div class="runbar" role="region" aria-label="what is running">
+  <span id="status" aria-live="polite">Idle. Nothing is running.</span>
+  <button type="button" id="stop" disabled>Stop</button>
+</div>
+
+<script src="break.js"></script>
+</body>
+</html>
