@@ -44,7 +44,8 @@ a real attack needs over a thousand error-corrected qubits. The page shows this 
 | `worker.js` | the heavy work off the main thread: trial division and the FFT |
 | `styled.css`, `theme.js` | the interface and its seven themes, from saltgrinder |
 | `ice.css` | what icebreaker adds to that stylesheet |
-| `break_demo.py` | the same attacks as a command-line program with no dependencies (CC0): `python3 break_demo.py 143`, `--selftest` |
+| `break_demo.py` | the quantum way as a command-line program with no dependencies (CC0), working printed: `python3 break_demo.py 143`, `--compare`, `--selftest` |
+| `crack.py` | the ordinary-computer attacks on the same toy keys (CC0): trial division, Fermat, Pollard p − 1, Pollard rho, baby-step giant-step; `python3 crack.py --ladder` measures how their cost grows |
 | `SHA256SUMS` | fingerprints of the files above; the page can compare them in the browser |
 
 No build step. Nothing is minified.

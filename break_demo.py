@@ -13,6 +13,7 @@ every size.
   python3 break_demo.py 143 --seed 7    # the same run every time
   python3 break_demo.py --quiet         # results only, without the working
   python3 break_demo.py --selftest      # break many keys and check every answer
+  python3 break_demo.py 143 --compare   # then crack the same key the ordinary way (crack.py) and compare
 
 Two simulators stand in for the quantum computer, and the program says which one it used:
 
@@ -22,6 +23,8 @@ Two simulators stand in for the quantum computer, and the program says which one
   closed form    For larger N. It finds the period by brute force and then draws the measurement
                  from the exact formula for the transform's output. Same distribution, far less
                  memory, but it leans on the brute-force loop a quantum computer never runs.
+
+The companion file crack.py holds the ordinary-computer attacks and measures the wall they hit.
 
 No dependencies. The browser version, with sliders and pictures: https://cypherpunk.pythai.net/icebreaker/
 Part of https://cypherpunk.pythai.net/
@@ -267,6 +270,7 @@ def break_rsa(N=3233, e_wanted=17, quiet=False):
     out.result(f"N = {p} × {q}, private exponent d = {d}, forged signature {sig} verifies: {ok}   "
                f"({readings} quantum run{'s' if readings > 1 else ''}, {'state vector' if full else 'closed form'})")
     assert ok and p * q == N and d == d_owner, "the recovered key does not match the owner's"
+    break_rsa.last = (t, readings)              # for --compare
     return p, q, d
 
 
@@ -376,6 +380,32 @@ def break_ecdsa(quiet=False):
     return k
 
 
+# ───────────────────────── the same key, the ordinary way ─────────────────────────
+
+def compare_with_classical(N, t, readings):
+    """Crack the same key with crack.py's ordinary-computer methods and set the costs side by side.
+    crack.py is a separate file beside this one; without it this step says so and is skipped."""
+    try:
+        import crack
+    except ImportError:
+        print("\n--compare needs crack.py beside this file: https://cypherpunk.pythai.net/crack.py"); return
+    import contextlib, io
+    with contextlib.redirect_stdout(io.StringIO()):
+        _, rows = crack.crack_rsa(N, quiet=True)
+    bits = N.bit_length()
+    print(f"\nThe same key, both ways (N = {N}, {bits} bits)\n{'─' * 46}")
+    for name, steps, took, _ in rows:
+        print(f"  {name:<24} {steps:>16}   {took:>10}")
+    print(f"  {'Shor (simulated here)':<24} {readings:>10} run{'s' if readings > 1 else ' '}    of a {t}-qubit register")
+    print(f"""
+  At this size the ordinary methods win easily: the key is a toy.
+  What matters is how each cost GROWS with the key:
+     trial division   doubles every 2 bits      2048 bits: about 2¹⁰²³ divisions
+     Pollard rho      doubles every 4 bits      2048 bits: about 2⁵¹² steps
+     Shor             grows like bits³          2048 bits: billions of gates, on a machine not yet built
+  Measure the first two on this computer:  python3 crack.py --ladder""")
+
+
 # ───────────────────────── self-test ─────────────────────────
 
 def selftest():
@@ -415,6 +445,7 @@ def main(argv=None):
     parser.add_argument("--rsa-only", action="store_true", help="skip the elliptic-curve part")
     parser.add_argument("--curve-only", action="store_true", help="skip the RSA part")
     parser.add_argument("--selftest", action="store_true", help="break many keys and check every answer")
+    parser.add_argument("--compare", action="store_true", help="also crack the same key the ordinary way (needs crack.py) and compare the costs")
     args = parser.parse_args(argv)
     if args.selftest:
         selftest(); return 0
@@ -425,6 +456,7 @@ def main(argv=None):
         if problem:
             print(f"break_demo.py: {problem}", file=sys.stderr); return 2
         break_rsa(args.N, args.e, args.quiet)
+        if args.compare: compare_with_classical(args.N, *break_rsa.last)
     if not args.rsa_only:
         break_ecdsa(args.quiet)
     print("\nThe private keys were recovered from public information alone.")
