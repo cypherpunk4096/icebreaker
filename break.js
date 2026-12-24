@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// break.js: the page logic of https://cypherpunk.pythai.net/break/
+// break.js: the page logic of https://cypherpunk.pythai.net/icebreaker/
 // Copyright (C) 2026 Professor Codephreak and the cypherpunk4096 contributors.
 //
 // This program is free software: you can redistribute it and/or modify it under the terms of the

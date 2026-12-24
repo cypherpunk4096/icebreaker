@@ -2,7 +2,7 @@
 
 How the keys break, run on your own machine.
 
-Live: <https://cypherpunk.pythai.net/break/>
+Live: <https://cypherpunk.pythai.net/icebreaker/>
 
 RSA, and the elliptic-curve signatures behind Bitcoin and Ethereum, have had a known efficient
 break since 1994: Shor's algorithm. What is missing is a quantum computer large enough to run it.
@@ -44,6 +44,7 @@ a real attack needs over a thousand error-corrected qubits. The page shows this 
 | `worker.js` | the heavy work off the main thread: trial division and the FFT |
 | `styled.css`, `theme.js` | the interface and its seven themes, from saltgrinder |
 | `ice.css` | what icebreaker adds to that stylesheet |
+| `break_demo.py` | the same attacks as a command-line program with no dependencies (CC0): `python3 break_demo.py 143`, `--selftest` |
 | `SHA256SUMS` | fingerprints of the files above; the page can compare them in the browser |
 
 No build step. Nothing is minified.
