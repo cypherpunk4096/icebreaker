@@ -676,7 +676,7 @@ function runCurve() {
 
 // ───────────────────────────── read what you are running ─────────────────────────────
 async function showHashes() {
-  const body = $('hashes'), files = ['index.html', 'break.js', 'worker.js', 'styled.css', 'ice.css', 'theme.js', 'LICENSE'];
+  const body = $('hashes'), files = ['index.html', 'break.js', 'worker.js', 'ethkey.js', 'styled.css', 'ice.css', 'theme.js', 'LICENSE'];
   body.textContent = '';
   for (const name of files) {
     const row = document.createElement('tr'), cells = [document.createElement('td'), document.createElement('td'), document.createElement('td')];
@@ -694,6 +694,19 @@ async function showHashes() {
 
 // ───────────────────────────── start ─────────────────────────────
 document.addEventListener('DOMContentLoaded', () => {
+  // every worked sheet can be copied as plain text
+  document.querySelectorAll('ol.calc').forEach((list) => {
+    const button = document.createElement('button');
+    button.type = 'button'; button.className = 'ghost copywork'; button.textContent = 'Copy this working';
+    button.addEventListener('click', async () => {
+      const text = [...list.querySelectorAll('li:not(.dim)')].map((li, i) => `${i + 1}. ${li.querySelector('.k').textContent.toUpperCase()}\n${li.querySelector('.f').textContent.replace(/^/gm, '   ')}`).join('\n');
+      if (!text) return;
+      try { await navigator.clipboard.writeText(text); button.textContent = 'Copied'; } catch { button.textContent = 'Copying is blocked here: select the text instead'; }
+      setTimeout(() => { button.textContent = 'Copy this working'; }, 1600);
+    });
+    (list.closest('.wkgrid') || list).after(button);       // below the sheet and its picture, not between them
+  });
+
   document.querySelectorAll('[data-rhythm]').forEach((b) => b.addEventListener('click', () => setRhythm(Number(b.dataset.rhythm))));
   $('rhythm-again').addEventListener('click', () => setRhythm(act1.N));
   $('race-run').addEventListener('click', runRace);

@@ -207,6 +207,19 @@ function firstState(state) {
 
 // ── start ──
 document.addEventListener('DOMContentLoaded', () => {
+  // every worked sheet can be copied as plain text
+  document.querySelectorAll('ol.calc').forEach((list) => {
+    const button = document.createElement('button');
+    button.type = 'button'; button.className = 'ghost copywork'; button.textContent = 'Copy this working';
+    button.addEventListener('click', async () => {
+      const text = [...list.querySelectorAll('li:not(.dim)')].map((li, i) => `${i + 1}. ${li.querySelector('.k').textContent.toUpperCase()}\n${li.querySelector('.f').textContent.replace(/^/gm, '   ')}`).join('\n');
+      if (!text) return;
+      try { await navigator.clipboard.writeText(text); button.textContent = 'Copied'; } catch { button.textContent = 'Copying is blocked here: select the text instead'; }
+      setTimeout(() => { button.textContent = 'Copy this working'; }, 1600);
+    });
+    (list.closest('.wkgrid') || list).after(button);       // below the sheet and its picture, not between them
+  });
+
   const stream = new EventSource('/events');
   const on = (name, handler) => stream.addEventListener(name, (e) => handler(JSON.parse(e.data)));
   on('state', firstState); on('settings', showSettings);

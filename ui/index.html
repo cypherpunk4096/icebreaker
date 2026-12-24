@@ -156,11 +156,23 @@
   <div class="wkgrid"><ol class="calc mono" id="work-curve"><li class="dim"><div>press the button: a new private key is chosen each time</div></li></ol><figure class="chart"><canvas id="lattice"></canvas></figure></div>
 </section>
 
+<section class="panel" id="eth-act" aria-label="your own Ethereum public key">
+  <h2>your own key <span class="dim">— paste an Ethereum public key and see what an attacker would have, and need</span></h2>
+  <p class="lede">This reads a <b>public</b> key only. It checks that the key is a point on the curve, works out its address, and sets out what stands between that key and its private key. It breaks nothing, stores nothing and sends nothing: this page makes no network calls. Anything the size of a private key is refused and wiped from the field.</p>
+  <div class="ethrow">
+    <label for="eth-key">public key or address</label>
+    <input type="text" id="eth-key" class="mono" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="0x04… (65 bytes)  ·  0x02… or 0x03… (33 bytes)  ·  0x… address (20 bytes)">
+  </div>
+  <div class="btns" style="margin:0 0 13px"><button type="button" id="eth-run">Read this key</button><button type="button" class="ghost" id="eth-sample">Try a sample key</button><button type="button" class="ghost" id="eth-clear">Clear</button></div>
+  <ol class="calc mono wide" id="eth-work"><li class="dim"><div>paste a key and press the button. The sample is the public key of the private key 1, which everyone knows.</div></li></ol>
+</section>
+
 <div class="runbar" role="region" aria-label="what is running">
   <span id="status" aria-live="polite">Connecting…</span>
   <button type="button" id="stop" disabled>Stop</button>
 </div>
 
+<script src="ethkey.js"></script>
 <script src="ui.js"></script>
 </body>
 </html>

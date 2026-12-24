@@ -19,7 +19,7 @@ const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const FILES = {
   '/': ['ui/index.html', 'text/html; charset=utf-8'], '/ui.js': ['ui/ui.js', 'text/javascript; charset=utf-8'],
   '/styled.css': ['styled.css', 'text/css; charset=utf-8'], '/ice.css': ['ice.css', 'text/css; charset=utf-8'],
-  '/theme.js': ['theme.js', 'text/javascript; charset=utf-8'], '/LICENSE': ['LICENSE', 'text/plain; charset=utf-8'],
+  '/theme.js': ['theme.js', 'text/javascript; charset=utf-8'], '/ethkey.js': ['ethkey.js', 'text/javascript; charset=utf-8'], '/LICENSE': ['LICENSE', 'text/plain; charset=utf-8'],
 };
 for (const name of ['server.js', 'icebreaker.mjs', 'lib/engine.mjs', 'lib/worker.mjs', 'lib/maths.mjs', 'ui/ui.js'])
   FILES['/source/' + name] = [name, 'text/plain; charset=utf-8'];          // read what you are running

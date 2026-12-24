@@ -68,7 +68,8 @@ a real attack needs over a thousand error-corrected qubits. The page shows this 
 | `index.html` | the page |
 | `break.js` | the page logic: the controls, the experiments, the worked sheets, the WebGPU transform |
 | `worker.js` | the heavy work off the main thread: trial division and the FFT |
-| `styled.css`, `theme.js` | the interface and its seven themes, from saltgrinder |
+| `styled.css`, `theme.js` | the interface and its themes, from saltgrinder, plus one more (hacker) |
+| `ethkey.js` | reads an Ethereum public key you paste: curve check, Keccak-256 address, and what an attacker would need. Breaks nothing, sends nothing, refuses anything the size of a private key |
 | `ice.css` | what icebreaker adds to that stylesheet |
 | `break_demo.py` | the quantum way as a command-line program with no dependencies (CC0), working printed: `python3 break_demo.py 143`, `--compare`, `--selftest` |
 | `crack.py` | the ordinary-computer attacks on the same toy keys (CC0): trial division, Fermat, Pollard p − 1, Pollard rho, baby-step giant-step; `python3 crack.py --ladder` measures how their cost grows |
