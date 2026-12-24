@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<!--
+  icebreaker, Node edition: the display for the engine in server.js
+  SPDX-License-Identifier: GPL-3.0-or-later
+  Copyright (C) 2026 Professor Codephreak and the cypherpunk4096 contributors. See LICENSE.
+  This page computes nothing. The Node process on this machine does the work and this page shows it.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>icebreaker · Node edition</title>
+<meta name="theme-color" content="#120000">
+<link rel="icon" href="data:,">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="styled.css">
+<link rel="stylesheet" href="ice.css">
+</head>
+<body>
+
+<nav class="gpanel" id="gpanel" aria-label="menu bar">
+  <ul class="gbar" role="menubar">
+    <li class="gmenu" role="none">
+      <button class="gtop" role="menuitem" aria-haspopup="true" aria-expanded="false"><span class="gico" aria-hidden="true">◆</span>Icebreaker</button>
+      <ul class="gdrop" role="menu">
+        <li role="none"><button role="menuitem" data-act="race-run"><span class="gico">▶</span>Run the slow way</button></li>
+        <li role="none"><button role="menuitem" data-act="shor-run"><span class="gico">▶</span>Run the quantum attack</button></li>
+        <li role="none"><button role="menuitem" data-act="curve-run"><span class="gico">▶</span>Break a curve key</button></li>
+        <li class="gsep" role="separator"></li>
+        <li role="none"><button role="menuitem" data-act="stop"><span class="gico">■</span>Stop</button></li>
+      </ul>
+    </li>
+    <li class="gmenu" role="none">
+      <button class="gtop" role="menuitem" aria-haspopup="true" aria-expanded="false">Places</button>
+      <ul class="gdrop" role="menu">
+        <li role="none"><a role="menuitem" href="https://cypherpunk.pythai.net/icebreaker/"><span class="gico">⌂</span>The browser edition</a></li>
+        <li role="none"><a role="menuitem" href="https://github.com/cypherpunk4096/icebreaker"><span class="gico">❮❯</span>Source repository</a></li>
+        <li class="gsep" role="separator"></li>
+        <li role="none"><a role="menuitem" href="source/lib/engine.mjs"><span class="gico">ƒ</span>lib/engine.mjs</a></li>
+        <li role="none"><a role="menuitem" href="source/lib/worker.mjs"><span class="gico">ƒ</span>lib/worker.mjs</a></li>
+        <li role="none"><a role="menuitem" href="source/lib/maths.mjs"><span class="gico">ƒ</span>lib/maths.mjs</a></li>
+        <li role="none"><a role="menuitem" href="source/server.js"><span class="gico">ƒ</span>server.js</a></li>
+        <li role="none"><a role="menuitem" href="source/ui/ui.js"><span class="gico">ƒ</span>ui/ui.js</a></li>
+        <li role="none"><a role="menuitem" href="LICENSE"><span class="gico">§</span>LICENSE (GPL-3.0)</a></li>
+      </ul>
+    </li>
+    <li class="gmenu" role="none">
+      <button class="gtop" role="menuitem" aria-haspopup="true" aria-expanded="false">System</button>
+      <ul class="gdrop" role="menu">
+        <li role="none"><button role="menuitem" data-theme-set="cracker"><span class="gico">◐</span>Cracker · the alarm</button></li>
+        <li role="none"><button role="menuitem" data-theme-set="cypherpunk"><span class="gico">◐</span>Cypherpunk</button></li>
+        <li role="none"><button role="menuitem" data-theme-set="dark"><span class="gico">◐</span>Dark</button></li>
+        <li role="none"><button role="menuitem" data-theme-set="terminal"><span class="gico">◐</span>Terminal</button></li>
+        <li role="none"><button role="menuitem" data-theme-set="ocean"><span class="gico">◐</span>Ocean</button></li>
+        <li role="none"><button role="menuitem" data-theme-set="desert"><span class="gico">◐</span>Desert</button></li>
+        <li role="none"><button role="menuitem" data-theme-set="arctic"><span class="gico">◐</span>Arctic · the light one</button></li>
+      </ul>
+    </li>
+  </ul>
+  <div class="gtray">
+    <span class="gtheme" id="gThemeName">cracker</span>
+    <span class="gstatus" title="what is running"><i class="dot" id="gDot"></i><span id="gState">idle</span></span>
+    <time class="gclock" id="gClock">--:--</time>
+  </div>
+</nav>
+<div class="hazard" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="brand">
+    <h1>ICEBREAKER <span class="dim">// Node edition</span></h1>
+    <p class="sub">a Node.js process on <b>this machine</b> does the work and this page shows it · loopback only · nothing sent anywhere</p>
+  </div>
+  <div class="topright"><div class="link"><span class="dot" id="linkDot"></span><span id="linkText">connecting to the engine…</span></div></div>
+</header>
+
+<section class="rail panel" aria-label="this machine">
+  <div><span class="k">processor</span><span class="v" id="railCpu">—</span></div>
+  <div><span class="k">memory</span><span class="v" id="railMem">—</span></div>
+  <div><span class="k">engine</span><span class="v" id="railNode">—</span></div>
+  <div><span class="k">your limits</span><span class="v mono" id="railLimits">—</span></div>
+</section>
+
+<section class="panel" id="limits" aria-label="limits">
+  <h2>your limits <span class="dim">— nothing runs until you press a button, every run obeys these, and Stop ends it at once</span></h2>
+  <div class="ctl"><label for="ctl-threads">processor threads</label><input type="range" id="ctl-threads" min="1" max="1" step="1" value="1"><output id="o-threads"></output>
+    <small>How many worker threads the slow way may use. The default leaves one free.</small></div>
+  <div class="ctl"><label for="ctl-share">processor share</label><input type="range" id="ctl-share" min="10" max="100" step="5" value="80"><output id="o-share"></output>
+    <small>Each thread works for this share of the time and rests for the remainder. Moving it acts on the next slice, even mid-run.</small></div>
+  <div class="ctl"><label for="ctl-mem">memory ceiling</label><input type="range" id="ctl-mem" min="0" max="0" step="1" value="0"><output id="o-mem"></output>
+    <small>The most memory one run may take. A key that needs more is refused before anything is allocated. Never more than half of this machine's memory.</small></div>
+  <div class="btns"><button type="button" class="ghost" id="ctl-reset">Back to the defaults</button><span class="mono dim">no graphics card here: Node.js has no WebGPU, so the transform runs on the processor</span></div>
+</section>
+
+<section class="panel cpu" id="live" aria-label="the work, live">
+  <h2>the work, live <span class="dim">— what the engine is doing right now, measured, not estimated</span></h2>
+  <div class="stats">
+    <div><span class="v mono" id="stRate">—</span><span class="k">divisions / s (now)</span></div>
+    <div><span class="v mono" id="stThreads">0</span><span class="k">threads working</span></div>
+    <div><span class="v mono" id="stPass">—</span><span class="k">transform pass</span></div>
+    <div><span class="v mono" id="stTried">—</span><span class="k">tried this run</span></div>
+  </div>
+  <dl class="kv mono" style="margin-top:13px"><dt>memory</dt><dd><div class="meter wide"><i id="memBar"></i></div><span id="memText">0 of your ceiling in use</span></dd></dl>
+  <div class="cores" id="actCores" aria-label="share of time each thread worked in its last slice"></div>
+  <table class="est mono threads">
+    <thead><tr><th>thread</th><th>testing divisors</th><th>divisions done</th><th>rate while working</th><th>worked</th></tr></thead>
+    <tbody id="actTable"><tr><td colspan="5" class="dim">no thread is working</td></tr></tbody>
+  </table>
+</section>
+
+<section class="panel" aria-label="experiment 1">
+  <h2>1 · the lock is a rhythm <span class="dim">— every key hides a pattern that repeats; its length gives the primes</span></h2>
+  <div class="keys" id="rhythm-keys"><span>public key N</span></div>
+  <div class="wkgrid"><ol class="calc mono" id="work-rhythm"></ol><figure class="chart"><canvas id="rhythm"></canvas></figure></div>
+</section>
+
+<section class="panel" aria-label="experiment 2">
+  <h2>2 · the slow way: try everything <span class="dim">— worker threads, as many as you allow</span></h2>
+  <div class="btns" style="margin:0 0 13px"><button type="button" id="race-run">Break nine keys on my processor</button></div>
+  <div class="wkgrid"><ol class="calc mono" id="work-slow"><li class="dim"><div>press the button: the working for each key appears here</div></li></ol><figure class="chart"><canvas id="race"></canvas></figure></div>
+</section>
+
+<section class="panel crack" aria-label="experiment 3: the crack">
+  <i class="phi" aria-hidden="true"></i>
+  <h2>3 · the crack: the quantum way <span class="dim">— simulated in this machine's memory; each stage locks as the work passes it</span></h2>
+  <div class="keys" id="shor-keys"><span>key to break</span></div>
+  <p class="mono dim" id="key-note" style="font-size:11.5px;margin:0 0 13px"></p>
+  <div class="bar stages" id="stages" aria-live="polite"></div>
+  <div class="barlegend mono"><span><i class="sw lock"></i>done</span><span><i class="sw next"></i>working</span><span><i class="sw free"></i>quantum step (simulated here)</span></div>
+  <div class="wkgrid" style="margin-top:13px">
+    <ol class="calc mono" id="work-shor"><li class="dim"><div>pick a key and press the button: every step and its arithmetic appears here</div></li></ol>
+    <div>
+      <p class="cap">after the measurement: the values of x that are left. evenly spaced, and the spacing is the secret</p>
+      <figure class="chart"><canvas id="comb"></canvas></figure>
+      <p class="cap">after the transform: how likely each reading is. the spacing has become sharp peaks</p>
+      <figure class="chart"><canvas id="spectrum"></canvas></figure>
+      <p class="cap">the first few peaks, close up</p>
+      <figure class="chart"><canvas id="spectrum-zoom"></canvas></figure>
+    </div>
+  </div>
+</section>
+
+<section class="panel" aria-label="measured here">
+  <h2>measured here <span class="dim">— from this session's runs, held in the engine's memory until it exits</span></h2>
+  <table class="est mono"><thead><tr><th>work</th><th>median speed</th><th>from</th></tr></thead><tbody id="log"></tbody></table>
+</section>
+
+<section class="panel" aria-label="the wall">
+  <h2>the wall <span class="dim">— every extra qubit doubles the memory needed to imitate it</span></h2>
+  <table class="est mono"><thead><tr><th>register</th><th>memory to write it down</th><th>what that is</th></tr></thead><tbody id="ladder"></tbody></table>
+</section>
+
+<section class="panel" aria-label="experiment 4">
+  <h2>4 · the same break on Bitcoin's kind of key <span class="dim">— the hidden pattern is a straight line, and its slope is the private key</span></h2>
+  <div class="btns" style="margin:0 0 13px"><button type="button" id="curve-run">Break a curve key</button></div>
+  <div class="wkgrid"><ol class="calc mono" id="work-curve"><li class="dim"><div>press the button: a new private key is chosen each time</div></li></ol><figure class="chart"><canvas id="lattice"></canvas></figure></div>
+</section>
+
+<div class="runbar" role="region" aria-label="what is running">
+  <span id="status" aria-live="polite">Connecting…</span>
+  <button type="button" id="stop" disabled>Stop</button>
+</div>
+
+<script src="ui.js"></script>
+</body>
+</html>

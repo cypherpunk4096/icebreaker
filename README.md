@@ -21,6 +21,32 @@ icebreaker lets anyone break toy versions of those keys in a browser and watch t
 
 Each experiment has a "show your work" sheet with the real numbers of that run.
 
+## Node edition
+
+The same four experiments rewritten in pure Node.js, with no dependencies and nothing to install. One engine
+(`lib/engine.mjs`) does the work on `node:worker_threads` and reports every step as an event. It has two faces:
+
+```
+node icebreaker.mjs                 # all four experiments in the terminal, with the working printed
+node icebreaker.mjs shor 2021       # the quantum way on one key
+node icebreaker.mjs slow --threads 2 --share 50
+node icebreaker.mjs selftest        # 50 checks
+node icebreaker.mjs serve           # the icebreaker interface at http://127.0.0.1:4096/
+```
+
+| file | what it is |
+|---|---|
+| `icebreaker.mjs` | the command line: experiments, limits (`--threads`, `--share`, `--memory`), `--seed`, `--quiet`, `selftest`, `serve` |
+| `server.js` | the interface on the loopback address only (`node:http`); a fixed list of files, POSTs accepted only from its own page |
+| `lib/engine.mjs` | the engine: the experiments, the limits, Stop, the worked steps as events |
+| `lib/worker.mjs` | the heavy work on a worker thread: trial division and the transform |
+| `lib/maths.mjs` | the exact arithmetic: gcd, modular powers, continued fractions, the toy curve |
+| `ui/index.html`, `ui/ui.js` | the display. It computes nothing; it draws what the engine reports over one event stream |
+
+Needs Node.js 20 or later. Differences from the browser edition: the limits are read from the operating system
+(threads and memory), and there is no graphics-card path, because Node.js has no WebGPU. Ctrl-C or Stop ends a run
+at once. The server answers only on 127.0.0.1 and sends nothing anywhere.
+
 ## What it cannot do
 
 It cannot break a real key. Imitating a quantum computer costs twice the memory for every qubit

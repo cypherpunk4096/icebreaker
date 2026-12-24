@@ -1,0 +1,12 @@
+{
+  "name": "icebreaker",
+  "version": "0.1.0",
+  "description": "How the keys break: Shor's algorithm at toy size on your own machine, with the work shown. Pure Node.js, zero dependencies.",
+  "license": "GPL-3.0-or-later",
+  "type": "module",
+  "bin": { "icebreaker": "icebreaker.mjs" },
+  "scripts": { "start": "node icebreaker.mjs serve", "test": "node icebreaker.mjs selftest" },
+  "engines": { "node": ">=20" },
+  "repository": "github:cypherpunk4096/icebreaker",
+  "homepage": "https://cypherpunk.pythai.net/icebreaker/"
+}
