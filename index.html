@@ -56,6 +56,7 @@
         <li role="none"><a role="menuitem" href="https://github.com/cypherpunk4096/standard"><span class="gico">§</span>cypherpunk4096 standard</a></li>
         <li class="gsep" role="separator"></li>
         <li role="none"><a role="menuitem" href="https://github.com/cypherpunk4096/icebreaker"><span class="gico">❮❯</span>Source repository (GitHub)</a></li>
+        <li role="none"><a role="menuitem" href="#node"><span class="gico">▶</span>Run it with Node.js</a></li>
         <li role="none"><a role="menuitem" href="break.js"><span class="gico">ƒ</span>break.js (source)</a></li>
         <li role="none"><a role="menuitem" href="worker.js"><span class="gico">ƒ</span>worker.js (source)</a></li>
         <li role="none"><a role="menuitem" href="../break_demo.py"><span class="gico">ƒ</span>break_demo.py (the quantum way, Python)</a></li>
@@ -90,7 +91,7 @@
 <header class="top">
   <div class="brand">
     <h1>ICEBREAKER <span class="dim">// how the keys break</span></h1>
-    <p class="sub">four experiments on <b>your</b> processor, memory and graphics card · every step shown · nothing sent anywhere · <a href="https://github.com/cypherpunk4096/icebreaker">source</a> · <a href="../index.html">back to the report</a></p>
+    <p class="sub">four experiments on <b>your</b> processor, memory and graphics card · every step shown · nothing sent anywhere · <a href="https://github.com/cypherpunk4096/icebreaker">source</a> · <a href="#node">Node.js edition</a> · <a href="../index.html">back to the report</a></p>
   </div>
   <div class="topright">
     <div class="link"><span class="dot" id="linkDot"></span><span id="linkText">idle: nothing is running</span></div>
@@ -257,6 +258,23 @@
 <section class="panel" id="next-act" aria-label="what to do about it">
   <h2>what to do about it <span class="dim">— the locks that have no rhythm</span></h2>
   <p class="lede"><b>What still holds:</b> AES-256 and SHA-256. <b>What replaces the broken locks:</b> ML-KEM for agreeing on keys; ML-DSA, Falcon and hash-based schemes for signatures. <b>How to move a system there:</b> <a href="https://github.com/cypherpunk2048/quantum-standard/blob/HEAD/ROADMAP.md">the CP2048-QR roadmap</a> gives the order of work and <a href="https://github.com/cypherpunk2048/quantum-standard/blob/HEAD/STANDARD.md">the standard</a> gives the rules. <b>The whole picture:</b> <a href="../index.html">Quantum compliance architecture</a>, with a <a href="../index.html#guide">guide to the codebases</a> from <a href="https://github.com/cypherpunk2048">cypherpunk2048</a> and <a href="https://github.com/cypherpunk4096">cypherpunk4096</a>.</p>
+</section>
+
+<section class="panel" id="node" aria-label="run it with Node.js">
+  <h2>two ways to run it <span class="dim">— in this browser, or as a Node.js program on your own machine</span></h2>
+  <p class="lede">This page is the browser edition: it runs here, now, with nothing to install. The same four experiments are also written in pure <b>Node.js</b>, with no dependencies. That edition runs outside the browser: it prints the working in a terminal, or shows this same interface from a small server that answers only on your own machine (127.0.0.1) and sends nothing anywhere. It needs Node.js 20 or later and has no graphics-card path, because Node.js has no WebGPU.</p>
+  <table class="est mono">
+    <thead><tr><th>step</th><th>type this</th><th>what happens</th></tr></thead>
+    <tbody>
+      <tr><td>get it</td><td>git clone https://github.com/cypherpunk4096/icebreaker<br>cd icebreaker</td><td>the source, with its history; nothing else is downloaded</td></tr>
+      <tr><td>in a terminal</td><td>node icebreaker.mjs</td><td>all four experiments, every step and its arithmetic printed</td></tr>
+      <tr><td>one key</td><td>node icebreaker.mjs shor 2021</td><td>the quantum way on the key you name</td></tr>
+      <tr><td>your limits</td><td style="white-space:nowrap">node icebreaker.mjs slow --threads 2 --share 50 --memory 128</td><td>threads, share of the time, and memory ceiling, as flags</td></tr>
+      <tr><td>this interface</td><td>node icebreaker.mjs serve</td><td>open http://127.0.0.1:4096/ : the sliders, live panel and Stop, with the Node process doing the work</td></tr>
+      <tr><td>check it</td><td>node icebreaker.mjs selftest</td><td>runs everything on several keys and checks every answer</td></tr>
+    </tbody>
+  </table>
+  <p class="mono dim" style="font-size:11.5px;margin:13px 0 0">Ctrl-C stops a run at once. Read it before you run it: <a href="https://github.com/cypherpunk4096/icebreaker/blob/main/lib/engine.mjs">lib/engine.mjs</a> · <a href="https://github.com/cypherpunk4096/icebreaker/blob/main/lib/worker.mjs">lib/worker.mjs</a> · <a href="https://github.com/cypherpunk4096/icebreaker/blob/main/server.js">server.js</a> · <a href="https://github.com/cypherpunk4096/icebreaker#node-edition">README</a></p>
 </section>
 
 <section class="panel" id="source" aria-label="no black box">
